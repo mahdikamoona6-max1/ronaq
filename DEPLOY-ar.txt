@@ -1,0 +1,15 @@
+تشغيل برنامج رونق كموقع عام (Render + قاعدة بيانات Neon المجانية)
+
+الموقع يطلب كلمة سر (APP_PASSWORD) حتى ما أحد غيرك يشوف البيانات.
+البيانات تنخزن بقاعدة Neon (Postgres) لأن Render المجاني يمسح الملفات المحلية.
+
+1) neon.tech  ->  سجّل  ->  Create project  ->  انسخ "Connection string" (تبدأ postgresql://)
+2) render.com ->  New  ->  Web Service  ->  اربط حساب GitHub واختار repo ronaq
+   Build: npm install      Start: node server.js
+   Environment:
+     APP_PASSWORD = كلمة سر تختارها
+     DATABASE_URL = الرابط من Neon
+     NODE_VERSION = 22
+3) Deploy  ->  ياخذ دقيقتين ويعطيك رابط  https://ronaq-xxxx.onrender.com
+
+ملاحظة: Render المجاني ينام بعد 15 دقيقة بدون استخدام، فأول فتحة تاخذ ~30 ثانية. البيانات ما تضيع.

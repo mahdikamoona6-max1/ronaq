@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ronaq
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_VERSION
+        value: 22
