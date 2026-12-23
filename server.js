@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3000;
 const PASSWORD = process.env.APP_PASSWORD || '';
 const SECRET = process.env.SESSION_SECRET || PASSWORD || 'dev';
 const PUB = path.join(__dirname, 'public');
-const COLLS = new Set(['products', 'invoices', 'settings']);
+const COLLS = new Set(['products', 'invoices', 'settings', 'payments']);
 
 async function makeStore() {
   if (process.env.DATABASE_URL) {
@@ -74,7 +74,7 @@ const send = (res, code, obj, extra = {}) => { res.writeHead(code, { 'Content-Ty
       if (p.startsWith('/api/')) {
         if (!authed(req)) return send(res, 401, { error: 'auth' });
         if (p === '/api/all' && req.method === 'GET') {
-          const out = { products: {}, invoices: {}, settings: {} };
+          const out = { products: {}, invoices: {}, settings: {}, payments: {} };
           for (const r of await store.all()) { if (out[r.coll]) { try { out[r.coll][r.id] = JSON.parse(r.data); } catch (e) {} } }
           return send(res, 200, out);
         }
