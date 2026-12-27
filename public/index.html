@@ -195,7 +195,7 @@ $('#bSave').onclick=save;
 $('#bNew').onclick=async()=>{if(has()&&!(await ask('بدء فاتورة جديدة؟ احفظ الحالية أولاً إذا تريد.','فاتورة جديدة')))return;S=newS();isNew=true;fill()};
 async function png(el){
  el=el||$('#sheet');const c=el.cloneNode(true);
- c.querySelectorAll('input,select,textarea').forEach(el=>{const s=document.createElement('div');s.textContent=el.tagName==='SELECT'?el.options[el.selectedIndex].text:el.value;const cell=el.closest('td');s.style.cssText='padding:6px 4px;white-space:pre-wrap;min-height:20px;text-align:'+(cell&&el.dataset.k!=='n'&&!cell.closest('.sum')?'center':'start');el.replaceWith(s)});
+ const orig=el.querySelectorAll('input,select,textarea');c.querySelectorAll('input,select,textarea').forEach((el,ix)=>{const o=orig[ix]||el;const s=document.createElement('div');s.textContent=o.tagName==='SELECT'?(o.options[o.selectedIndex]||{text:''}).text:o.value;const cell=el.closest('td');s.style.cssText='padding:6px 4px;white-space:pre-wrap;min-height:20px;text-align:'+(cell&&el.dataset.k!=='n'&&!cell.closest('.sum')?'center':'start');el.replaceWith(s)});
  c.querySelectorAll('.nop,.x').forEach(e=>e.remove());
  c.setAttribute('xmlns','http://www.w3.org/1999/xhtml');c.style.cssText+=';box-shadow:none;width:794px;max-width:794px';
  const W=794,H=Math.max(600,el.scrollHeight+20);
