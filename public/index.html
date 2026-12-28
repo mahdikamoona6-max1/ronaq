@@ -59,7 +59,7 @@ table.items{width:100%;border-collapse:collapse;font-size:.9rem}
 @media(max-width:640px){.sheet{padding:12px}.head .ar{font-size:1.35rem}.meta{grid-template-columns:1fr 1fr}.meta .full{grid-column:span 2}.sum{grid-template-columns:1fr}.logo{width:60px;height:60px}.items{font-size:.78rem}}
 </style>
 <div class="bar"><b id="brand">تجهيزات رونق</b>
-<button id="bNew">+ فاتورة جديدة</button><button class="pri" id="bSave">حفظ</button><button id="bImg">تنزيل PDF</button><button id="bPng">صورة</button><button id="bProd">المنتجات والستوك</button><button id="bHist">السجل</button><button id="bPay">التسديدات</button><button id="bBox">الصندوق</button><button id="bExpn">المصروفات والرواتب</button><button id="bSales">كشف المبيعات</button><button id="bSet">الإعدادات</button></div>
+<button id="bNew">+ فاتورة جديدة</button><button class="pri" id="bSave">حفظ</button><button id="bImg">تنزيل PDF</button><button id="bPng">صورة</button><button id="bProd">المنتجات والستوك</button><button id="bHist">السجل</button><button id="bPay">التسديدات</button><button id="bBox">الصندوق</button><button id="bStk">كشف ستوك المخزن</button><button id="bExpn">المصروفات والرواتب</button><button id="bSales">كشف المبيعات</button><button id="bSet">الإعدادات</button></div>
 <div class="wrap">
 <div id="banner" class="banner" hidden></div>
 <div class="sheet" id="sheet">
@@ -71,7 +71,7 @@ table.items{width:100%;border-collapse:collapse;font-size:.9rem}
  <div class="meta">
   <div><label>رقم الفاتورة</label><input id="no" inputmode="numeric"></div>
   <div><label>التاريخ</label><input id="date" type="date"></div>
-  <div><label>نوع العميل</label><select id="kind"><option>صيدلية</option><option>كوزمتك</option></select></div>
+  <div><label>نوع العميل</label><select id="kind"><option>صيدلية</option><option>كوزمتك</option><option>مذخر</option><option>تجهيزات</option></select></div>
   <div style="grid-column:span 2"><label>اسم العميل</label><input id="cust" list="dlc" autocomplete="off"></div>
   <div><label>اسم المندوب</label><input id="rep" list="dlr" autocomplete="off"></div>
  </div>
@@ -91,7 +91,7 @@ table.items{width:100%;border-collapse:collapse;font-size:.9rem}
  <div class="tools"><input id="pn" placeholder="اسم المنتج" style="max-width:240px"><input id="pu" placeholder="سعر المفرد" inputmode="decimal" style="max-width:130px"><input id="pe" placeholder="الصلاحية 2028/12/30" style="max-width:170px"><input id="ps" placeholder="الرصيد" inputmode="numeric" style="max-width:100px"><button class="pri" id="pAdd">إضافة</button></div>
  <div id="ptot" style="margin:8px 0;font-weight:700;color:var(--p2)"></div><div id="plist" class="scroll"></div></div>
 <div class="panel" id="sales" hidden><h3 style="margin-top:0">كشف المبيعات</h3>
- <div class="tools"><div><label class="lbl">من تاريخ</label><input id="rf" type="date"></div><div><label class="lbl">إلى تاريخ</label><input id="rt" type="date"></div><div><label class="lbl">العميل</label><input id="rc" list="dlc" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">المندوب</label><input id="rr" list="dlr" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">المنتج</label><input id="rp" list="dlpn" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">نوع العميل</label><select id="rk"><option value="">الكل</option><option>صيدلية</option><option>كوزمتك</option></select></div></div>
+ <div class="tools"><div><label class="lbl">من تاريخ</label><input id="rf" type="date"></div><div><label class="lbl">إلى تاريخ</label><input id="rt" type="date"></div><div><label class="lbl">العميل</label><input id="rc" list="dlc" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">المندوب</label><input id="rr" list="dlr" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">المنتج</label><input id="rp" list="dlpn" autocomplete="off" placeholder="الكل"></div><div><label class="lbl">نوع العميل</label><select id="rk"><option value="">الكل</option><option>صيدلية</option><option>كوزمتك</option><option>مذخر</option><option>تجهيزات</option></select></div></div>
  <datalist id="dlpn"></datalist>
  <div class="tools"><button class="pri" id="bSalesPdf">تنزيل الكشف PDF</button><button id="bSalesCsv">تصدير CSV</button></div>
  <div id="rstmt" class="sheet scroll" style="box-shadow:none;border-top:0;padding:12px;margin-top:6px"></div></div>
@@ -108,6 +108,10 @@ table.items{width:100%;border-collapse:collapse;font-size:.9rem}
  <div class="tools"><div><label class="lbl">من تاريخ</label><input id="ef" type="date"></div><div><label class="lbl">إلى تاريخ</label><input id="et" type="date"></div><div><label class="lbl">عرض</label><select id="ek"><option value="">الكل</option><option value="exp">المصروفات</option><option value="sal">الرواتب</option></select></div><button id="eMonth">هذا الشهر</button><button id="eAll">الكل</button></div>
  <div class="tools"><button class="pri" id="bExpPdf">تنزيل PDF</button><button id="bExpCsv">تصدير CSV</button></div>
  <div id="estmt" class="sheet scroll" style="box-shadow:none;border-top:0;padding:12px;margin-top:6px"></div></div>
+<div class="panel" id="stk" hidden><h3 style="margin-top:0">كشف ستوك المخزن</h3>
+ <div class="tools"><div><label class="lbl">بحث باسم المنتج</label><input id="kq" placeholder="الكل" autocomplete="off"></div><div><label class="lbl">عرض</label><select id="kf"><option value="">كل المنتجات</option><option value="in">المتوفر فقط</option><option value="out">النافد فقط</option></select></div><div><label class="lbl">ترتيب</label><select id="ko"><option value="n">بالاسم</option><option value="r">الأقل رصيداً أولاً</option><option value="v">الأعلى قيمة أولاً</option></select></div></div>
+ <div class="tools"><button class="pri" id="bStkPdf">تنزيل PDF</button><button id="bStkCsv">تصدير CSV</button></div>
+ <div id="kstmt" class="sheet scroll" style="box-shadow:none;border-top:0;padding:12px;margin-top:6px"></div></div>
 <div class="panel" id="hist" hidden><h3 style="margin-top:0">سجل الفواتير</h3>
  <div class="tools"><input id="hq" placeholder="بحث بالرقم أو العميل أو المندوب" style="max-width:300px"><button id="bExp">تصدير CSV</button><button id="bBak">نسخة احتياطية</button><button id="bImp">استيراد نسخة قديمة</button><input type="file" id="fImp" accept=".json" hidden></div>
  <div id="hlist" class="scroll"></div><p id="htot"></p></div>
@@ -338,6 +342,14 @@ function drawExp(){const list=expFiltered(),sum=a=>a.reduce((s,x)=>s+(Number(x.a
  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px;text-align:center">${card('المصروفات',ex)}${card('رواتب المندوبين',sl)}${card('مجموع الصرف',ex+sl,'var(--bad)')}${card('المستلم بالصندوق بنفس الفترة',inc)}</div>
  <div style="background:var(--p);color:#fff;border-radius:10px;padding:10px;text-align:center;margin-bottom:10px">الباقي (المستلم − الصرف)<br><b style="font-size:1.5rem">${f0(inc-ex-sl)}</b> ${esc(CFG.cur||'دينار عراقي')}</div>
  <h4 style="margin:8px 0 4px">التفاصيل (${list.length})</h4>`+(list.length?`<table><thead><tr><th>التاريخ</th><th>النوع</th><th>المندوب</th><th>البيان</th><th>المبلغ</th><th class="nop"></th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(dmy(x.date))}</td><td>${esc(EK[x.type]||x.type)}</td><td>${esc(x.rep||'')}</td><td>${esc(x.note||'')}</td><td><b>${f0(x.amt)}</b></td><td class="nop"><button class="dng sm" data-de="${esc(x.id)}">حذف</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4"><b>المجموع</b></td><td colspan="2"><b>${f0(sum(list))}</b></td></tr></tfoot></table>`:'<p>لا توجد مصروفات بهذه الفترة.</p>')}
+/* ---------- كشف ستوك المخزن ---------- */
+function stkRows(){const q=nk($('#kq').value),f=$('#kf').value,o=$('#ko').value,sold={},gift={};
+ INVS.forEach(inv=>(inv.rows||[]).forEach(r=>{const k=nk(r.n);if(!k)return;sold[k]=(sold[k]||0)+parse(r.q);gift[k]=(gift[k]||0)+parse(r.g)}));
+ let a=PRODS.map(p=>{const k=nk(p.n),s0=Number(p.s0)||0,so=sold[k]||0,gi=gift[k]||0,rem=s0-so-gi,u=Number(parse(p.u))||0;return{n:p.n,e:p.e||'',u,s0,so,gi,rem,val:Math.max(0,rem)*u}}).filter(x=>(!q||nk(x.n).includes(q))&&(!f||(f==='in'?x.rem>0:x.rem<=0)));
+ a.sort((x,y)=>o==='r'?x.rem-y.rem:o==='v'?y.val-x.val:String(x.n).localeCompare(String(y.n),'ar'));return a}
+function drawStk(){const a=stkRows(),sm=k=>a.reduce((t,x)=>t+x[k],0);
+ $('#kstmt').innerHTML=`<div style="text-align:center;border-bottom:2px solid var(--g);padding-bottom:8px;margin-bottom:10px"><div style="font-size:1.4rem;font-weight:800;color:var(--p)">${esc(CFG.ar)}</div><div style="font-weight:700;color:var(--g);direction:ltr;letter-spacing:.12em">${esc(CFG.en)}</div><div style="margin-top:6px;font-weight:700">كشف ستوك المخزن</div><div style="font-size:.85rem;color:#555">بتاريخ ${esc(dmy(isoD()))}</div></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;text-align:center"><div style="background:#f8f1f4;padding:8px;border-radius:8px">عدد الأصناف<br><b style="font-size:1.1rem">${a.length}</b></div><div style="background:#f8f1f4;padding:8px;border-radius:8px">المتوفر بالمخزن (قطعة)<br><b style="font-size:1.1rem">${f0(a.reduce((t,x)=>t+Math.max(0,x.rem),0))}</b></div><div style="background:#f8f1f4;padding:8px;border-radius:8px">قيمة المخزون<br><b style="font-size:1.1rem;color:var(--p)">${f0(sm('val'))}</b></div></div>`+(a.length?`<table><thead><tr><th>#</th><th>المنتج</th><th>الصلاحية</th><th>الرصيد الابتدائي</th><th>مباع</th><th>هدايا</th><th>المتبقي</th><th>السعر</th><th>القيمة</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${esc(x.e)}</td><td>${f0(x.s0)}</td><td>${f0(x.so)}</td><td>${f0(x.gi)}</td><td class="${x.rem<=0?'low':'okc'}"><b>${f0(x.rem)}</b></td><td>${f0(x.u)}</td><td>${f0(x.val)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3"><b>المجموع</b></td><td><b>${f0(sm('s0'))}</b></td><td><b>${f0(sm('so'))}</b></td><td><b>${f0(sm('gi'))}</b></td><td><b>${f0(a.reduce((t,x)=>t+Math.max(0,x.rem),0))}</b></td><td></td><td><b>${f0(sm('val'))}</b></td></tr></tfoot></table>`:'<p>لا توجد منتجات مطابقة.</p>')}
 /* ---------- sales report ---------- */
 function salesData(){const f=$('#rf').value,t=$('#rt').value,c=nk($('#rc').value),rp=nk($('#rr').value),pf=nk($('#rp').value),kd=$('#rk').value;
  const invs=INVS.filter(r=>(!f||r.date>=f)&&(!t||r.date<=t)&&(!c||nk(r.cust).includes(c))&&(!rp||nk(r.rep).includes(rp))&&(!kd||r.kind===kd)).map(r=>{const rows=(r.rows||[]).filter(x=>nk(x.n)&&(!pf||nk(x.n)===pf));return{r,rows,val:pf?rows.reduce((a,x)=>a+rowTot(x),0):(r.sum||0)}}).filter(x=>x.rows.length).sort((a,b)=>(a.r.date<b.r.date?1:a.r.date>b.r.date?-1:(parseInt(b.r.no,10)||0)-(parseInt(a.r.no,10)||0)));
@@ -391,6 +403,10 @@ $('#eAdd').onclick=async()=>{const type=$('#eK').value,amt=parse($('#eA').value)
 $('#estmt').addEventListener('click',async e=>{const de=e.target.dataset.de;if(de){const x=EXPS.find(y=>y.id===de);if(x&&await ask('حذف '+(EK[x.type]||'')+' بمبلغ '+f0(x.amt)+'؟','حذف',true))dbw(()=>DB.doc('expenses/'+de).delete(),'تم الحذف')}});
 $('#bExpCsv').onclick=()=>{const c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';let t='التاريخ,النوع,المندوب,البيان,المبلغ\r\n';expFiltered().forEach(x=>{t+=[x.date,EK[x.type]||x.type,x.rep,x.note,x.amt].map(c).join(',')+'\r\n'});saveFile('ronaq-expenses-'+isoD()+'.csv','\ufeff'+t)};
 $('#bExpPdf').onclick=async()=>{try{const b=await pdf(await png($('#estmt')));await saveFile('ronaq-expenses-'+isoD()+'.pdf',b)}catch(e){toast('تعذر إنشاء ملف PDF')}};
+$('#bStk').onclick=()=>{const h=$('#stk');h.hidden=!h.hidden;if(!h.hidden){drawStk();h.scrollIntoView()}};
+['#kq','#kf','#ko'].forEach(i=>{$(i).addEventListener('input',drawStk);$(i).addEventListener('change',drawStk)});
+$('#bStkCsv').onclick=()=>{const c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';let t='المنتج,الصلاحية,الرصيد الابتدائي,مباع,هدايا,المتبقي,السعر,القيمة\r\n';stkRows().forEach(x=>{t+=[x.n,x.e,x.s0,x.so,x.gi,x.rem,x.u,x.val].map(c).join(',')+'\r\n'});saveFile('ronaq-stock-'+isoD()+'.csv','\ufeff'+t)};
+$('#bStkPdf').onclick=async()=>{try{const b=await pdf(await png($('#kstmt')));await saveFile('ronaq-stock-'+isoD()+'.pdf',b)}catch(e){toast('تعذر إنشاء ملف PDF')}};
 $('#bHist').onclick=()=>{const h=$('#hist');h.hidden=!h.hidden;if(!h.hidden){drawHist();h.scrollIntoView()}};
 $('#hq').oninput=drawHist;
 $('#hlist').onclick=async e=>{const o=e.target.dataset.o,x=e.target.dataset.x,pp=e.target.dataset.p;
@@ -437,7 +453,7 @@ const API={
 };
 function showLogin(){return new Promise(res=>{const o=document.createElement('div');o.className='ovl';o.innerHTML='<div class="dlg"><h3>تسجيل الدخول</h3><label>كلمة السر</label><input id="lp" type="password" autocomplete="current-password"><p id="le" style="color:#b42318;margin:6px 0 0" hidden>كلمة السر غير صحيحة</p><div class="row"><button class="pri" id="lb">دخول</button></div></div>';document.body.appendChild(o);const go=async()=>{try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:o.querySelector('#lp').value})});if(r.ok){o.remove();res()}else{const e=o.querySelector('#le');e.textContent=r.status===429?'محاولات كثيرة، انتظر قليلاً':'كلمة السر غير صحيحة';e.hidden=false}}catch(x){}};o.querySelector('#lb').onclick=go;o.querySelector('#lp').addEventListener('keydown',e=>{if(e.key==='Enter')go()});o.querySelector('#lp').focus()})}
 /* ---------- init ---------- */
-function refresh(){lists();if(!$('#prod').hidden)drawProd();if(!$('#hist').hidden)drawHist();if(!$('#pay').hidden)drawPay();if(!$('#box').hidden&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sp!==undefined))drawBox();if(!$('#exp').hidden)drawExp();if(!$('#sales').hidden)drawSales()}
+function refresh(){lists();if(!$('#prod').hidden)drawProd();if(!$('#hist').hidden)drawHist();if(!$('#pay').hidden)drawPay();if(!$('#box').hidden&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sp!==undefined))drawBox();if(!$('#exp').hidden)drawExp();if(!$('#stk').hidden)drawStk();if(!$('#sales').hidden)drawSales()}
 function allReady(){return ready.p&&ready.i&&ready.s&&ready.y}
 async function init(){
  head();fill();
